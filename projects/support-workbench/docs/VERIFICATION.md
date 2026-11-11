@@ -24,7 +24,7 @@ These are workflow and layout checks, not a complete accessibility audit or a pe
 
 ## Real provider smoke check
 
-One actual local request to Ollama using `qwen3.5:9b` returned HTTP 201, `providerUsed: true`, an `answered` result, and the `invitations` source. The response described the documented invitation procedure and 72-hour expiration. This check establishes that the provider path ran; a single English example does not establish model accuracy or Chinese generation quality. No paid API was called.
+Two actual local requests to Ollama using `qwen3.5:9b` succeeded: one through the HTTP verification script and one through the browser. Both persisted an `answered` result with `providerUsed: true` and the `invitations` source. The interface displayed the live-AI label and still required review before handoff. The direct response described the documented invitation procedure and 72-hour expiration. These checks establish that the provider path ran; two repetitions of an English question do not establish model accuracy or Chinese generation quality. No paid API was called.
 
 ## Limits still present
 

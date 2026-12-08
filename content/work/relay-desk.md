@@ -5,6 +5,16 @@ summary: A bilingual support workbench that keeps the source, the reply, and the
 status: Local working prototype
 period: November 2026
 role: Personal project, developed with AI assistance
+workType: Personal project
+contribution: Workflow, bilingual fixtures, integration handling, and evaluation; developed with AI assistance.
+repository: https://github.com/ngyathin16/relay-desk
+sourceDownload: /downloads/relay-desk.zip
+cover: /images/relay-desk.webp
+coverWidth: 1440
+coverHeight: 1782
+coverAlt: Relay Desk with an English support ticket, a source-linked reply, and human approval controls.
+coverCaption: The running local workbench, using the free source-excerpt baseline. No live model call is shown.
+order: 2
 technologies: [JavaScript, Node.js, SQLite, Ollama]
 ---
 
@@ -16,7 +26,7 @@ A plausible support reply can still be wrong. Before sending one, a support engi
 
 Relay Desk is a local workbench for Harbour, a fictional product with eight self-authored English and Traditional Chinese knowledge articles. A ticket becomes a draft with supporting sources or a visible request for more information. The operator can inspect the article, edit the response, and explicitly approve a local mock CRM handoff.
 
-![Relay Desk showing a ticket, supporting article, and reviewable reply](../../projects/support-workbench/docs/screenshots/desktop.png)
+The default version runs without a credential or paid service. It uses bilingual phrase retrieval and source excerpts, not an LLM. Optional live mode is a separate, explicitly selected path.
 
 ## Decisions
 
@@ -27,13 +37,35 @@ Relay Desk is a local workbench for Harbour, a fictional product with eight self
 
 ## Evidence and its scope
 
-The fixed development set contains 36 synthetic cases across both languages. It checks the selected outcome and exact source IDs. After a punctuation-handling fix, all 36 expectations matched without changing the fixtures. This is a regression result, not held-out accuracy or an assessment of generated answer quality.
+On 11 November 2026, all **36 test cases passed**, returning the expected status and exact source IDs. The cases cover English and Traditional Chinese, including questions the system can answer, unknown requests, missing details, ambiguous wording, and instruction attacks. These are fixed, synthetic cases used during development. They help catch regressions, but don't measure accuracy on unseen requests or the quality of generated replies.
 
-A local Qwen 3.5 9B request produced a structured, source-linked invitation reply. That establishes that the optional provider path ran successfully; one example is not a model-quality benchmark.
+All **9 automated behavior tests passed** using real HTTP requests and SQLite. They check request validation, approval and editing, duplicate delivery, and retrying a failed handoff. They also check that records survive a restart and that the system handles invalid provider responses, upstream errors, and timeout limits.
 
-Browser checks exercised approval, editing, source navigation, a failed delivery and retry, history, English/Traditional Chinese content, and the evaluation view. Layouts were checked at 360, 768, and 1440 pixels wide. The project's delivery record contains the final automated-test results.
+A local test with Qwen 3.5 9B returned a structured reply about invitations with links to its sources. This confirmed that the optional model integration worked for that request. A single reply isn't enough to judge the model's overall answer quality.
 
-![The running application showing its fixed evaluation results](../../projects/support-workbench/docs/screenshots/evaluation.png)
+Browser checks covered approval, editing, opening source articles, retrying a failed delivery, and viewing history. They also covered English and Traditional Chinese content and the evaluation view, with layouts checked at 360, 768, and 1440 pixels wide. The final automated test results are recorded in the project's delivery record.
+
+<figure>
+  <a href="/images/relay-evaluation.webp"><img src="/images/relay-evaluation.webp" alt="Relay Desk evaluation view showing 36 cases, 36 passed, and zero failed, with individual expected and actual outcomes." width="1440" height="1080" loading="lazy" /></a>
+  <figcaption>The fixed development checks, visible in the running application. Open the image for the full view.</figcaption>
+</figure>
+
+## How it fits together
+
+```text
+Ticket + language
+       ↓
+Phrase retrieval → self-authored Harbour articles
+       ↓
+Source-excerpt draft (or an explicitly selected provider)
+       ↓
+Source review → edit → approve
+       ↓
+Mock CRM handoff → SQLite history
+       ↳ failed attempt → retry with duplicate protection
+```
+
+The browser talks to a local Node.js HTTP server. The server validates incoming requests and provider responses, keeps any provider keys server-side, and persists drafts, attempts, and successful handoffs in SQLite. Editing a reply clears its approval; delivery rechecks eligibility on the server.
 
 ## Limits
 
@@ -41,4 +73,14 @@ This is a single-user local demonstration. Its CRM is a real local persistence w
 
 ## Run and inspect
 
-See the [project README](../../projects/support-workbench/README.md) for startup, evaluation, optional model configuration, and deployment limits. The implementation and fictional fixtures were developed with AI assistance.
+[Download the runnable source](/downloads/relay-desk.zip), extract it, and open a terminal in the `relay-desk` folder. With Node.js 24 installed:
+
+```sh
+npm start
+```
+
+Open `http://127.0.0.1:3210`. Select a sample in either language, generate a source-excerpt draft, inspect its sources, then edit and approve it. Select **Simulate a failed handoff** before delivery to inspect a failed attempt and retry. The Knowledge and Evaluation views show the supporting documents and fixed cases.
+
+Run `npm test` for the behavior tests and `npm run evaluate` for the fixed case report. No package install or API credential is required. The archive includes the README, architecture, verification record, screenshots, and optional provider configuration. Its default runtime binds to localhost.
+
+This is a new personal project from November 2026. The implementation and fictional fixtures were developed with AI assistance; no employer data is involved.

@@ -4,6 +4,14 @@ Status: Implementation brief. Product direction confirmed through the requiremen
 
 Target portfolio launch: Monday, 16 November 2026 (Asia/Hong_Kong).
 
+Deployment planning update, 16 November 2026: the [website deployment PRD](DEPLOYMENT-PRD.md) specifies free Workers Static Assets hosting and Harold's confirmed HK$200 annual custom-domain budget including renewal. It supersedes the earlier Pages-first hosting recommendation below. Domain selection, purchase, account setup, and live launch remain implementation work.
+
+Follow-on project planning, 16 November 2026: see the [QueryProof and ReleaseGuard PRD](PROJECTS-PRD.md) for the researched next projects, their acceptance gates, and portfolio integration. That document replaces the unstarted Webhook Delivery Lab proposal below; it does not claim either new project has been built.
+
+GitHub delivery requirement, added 16 November 2026: every assistant-built project, including the existing portfolio and Relay Desk, must have its own documented GitHub repository. Commit and push verified changes during subsequent authorized work, verify the remote result, and keep portfolio links/evidence synchronized. Separate standalone repositories supersede the embedded-project development arrangement below once published. Preserve private planning history locally and publish clean project exports. See the [GitHub delivery record](GITHUB-PROJECTS.md) and the follow-on PRD’s GitHub requirements for ownership, authentication, documentation, and completion criteria.
+
+Visibility selected by Harold on 16 November 2026: **public** for `ngyathin16/relay-desk` and `ngyathin16/harold-ng-portfolio`.
+
 ## Purpose
 
 Build a professional, personal portfolio that helps Harold get hired. Building a professional reputation is the secondary goal.

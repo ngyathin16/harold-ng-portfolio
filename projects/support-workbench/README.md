@@ -4,21 +4,20 @@ Relay Desk is a local support workbench for **Harbour**, a fictional contact-man
 
 The default mode is a deterministic extractive baseline with curated bilingual phrase matching and conservative exclusions for unsupported questions. It selects source passages and requires no model, credentials, package downloads, or paid API calls. Optional live mode uses a real configured model to draft from the retrieved evidence. The UI identifies which mode produced a result and whether a model was actually called.
 
-See the [running-app screenshots and verification record](docs/VERIFICATION.md).
+See the [running-app screenshots and verification record](docs/VERIFICATION.md) and [change history](docs/CHANGELOG.md).
 
-## Run on Windows
+## Run locally
 
-Install Node.js **24 or newer**, then open PowerShell at the repository root:
+Install Node.js **24 or newer**, then open a terminal in the Relay Desk directory containing `package.json`:
 
-```powershell
-Set-Location .\projects\support-workbench
+```sh
 node --version
 npm start
 ```
 
 If PowerShell blocks the `npm.ps1` launcher, use `npm.cmd start` instead. No `npm install` is required: the app uses Node's standard library and has no runtime dependencies. Node's built-in SQLite module may print an experimental-feature warning on some Node 24 releases.
 
-Open **http://127.0.0.1:3210**. Stop the server with `Ctrl+C`. To change the port or data location, copy `.env.example` to `.env`, edit the values, and restart:
+Open **http://127.0.0.1:3210**. Stop the server with `Ctrl+C`. To change the port or data location, copy `.env.example` to `.env`, edit the values, and restart. For example, in PowerShell:
 
 ```powershell
 Copy-Item .env.example .env
@@ -114,3 +113,7 @@ The local database stores ticket content without application-level encryption or
 ## Authorship and scope
 
 This implementation, its documentation, and its fictional fixtures were developed with AI assistance. Harbour's product rules and menu paths are self-authored for the demo. No real customer support data or copied vendor knowledge base is included. This project demonstrates a review workflow, evidence handling, honest abstention, bilingual content, persistence, and inspectable evaluation; it does not claim customer deployments, business savings, production accuracy, or a trained custom model.
+
+## Maintenance
+
+Develop this application in its own repository. Run `npm test` and `npm run evaluate` before committing behavior changes; add browser checks for changed user journeys. Update this README, the verification record, and the changelog when their claims change, then push the verified commits to GitHub. Keep `.env`, local databases, credentials, and real ticket data out of commits. The portfolio’s source download and case study must follow the published application revision.

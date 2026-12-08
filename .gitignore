@@ -7,4 +7,14 @@ data/*.sqlite*
 playwright-report/
 test-results/
 artifacts/
+dist/
+.astro/
+.wrangler/
+.dev.vars
+.dev.vars.*
 
+# Local dependencies, Python caches and generated design review artifacts
+node_modules.*/
+__pycache__/
+*.py[cod]
+.taste-skill/
